@@ -1,9 +1,9 @@
 ---
-title: 'CLI options, thresholds and exit codes'
+title: 'Skillslint CLI options, thresholds and exit codes'
 sidebar_label: 'Command line'
 sidebar_position: 2
-description: 'Every command-line option, from --path and --fix to the overall and per-category score floors, and what exit code 1 means when a skill falls short.'
-keywords: [skillslint cli, skill.md lint, threshold, exit codes, textlint fix]
+description: 'All Skillslint CLI options (--path, --threshold, --fix, --ignored, category floors), sample output, and what exit code 1 means for Agent Skills.'
+keywords: [skillslint cli, skill.md linter, agent skills, threshold, exit codes, textlint fix]
 ---
 
 The `skillslint` command checks every skill under `--path`: textlint for prose, and a quality score per skill against the floors you set.

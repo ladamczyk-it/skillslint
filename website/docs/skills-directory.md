@@ -1,10 +1,9 @@
 ---
-title: 'Skills directory layout and what gets checked'
+title: 'Skillslint skills directory layout and checked files'
 sidebar_label: 'Skills directory'
 sidebar_position: 3
-description: 'How skills are found under --path, why each subdirectory is one skill, which .md files textlint checks, and how to skip skills with --ignored.'
-keywords:
-  [skills directory, SKILL.md, agent skills layout, claude code skills folder, ignored skills]
+description: 'How Skillslint finds Agent Skills under --path (including Claude Code .claude/skills), which .md files textlint checks, and how --ignored works.'
+keywords: [skillslint, skills directory, SKILL.md, agent skills, claude code skills, ignored skills]
 ---
 
 Skillslint lints a folder of skills. Point `--path` at the folder that holds them; each direct subdirectory is one skill.

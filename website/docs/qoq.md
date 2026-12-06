@@ -1,9 +1,10 @@
 ---
-title: 'qoq integration'
+title: 'Skillslint qoq integration: config and JSON report'
 sidebar_label: 'qoq integration'
 sidebar_position: 8
-description: 'Turn skill linting on inside qoq --check: the skillslint block in qoq.config.js, how qoq --fix forwards to it, the JSON report, and current limits.'
-keywords: [qoq, qoq-cli, ai quality gate, agent skills lint, claude code skill]
+description: 'Enable Skillslint inside qoq --check via qoq.config.js: how qoq --fix forwards autofix, the skillslint-report.json output, and current floor limits.'
+keywords:
+  [skillslint qoq, qoq-cli, qoq.config.js, quality gate, agent skills lint, claude code skills]
 ---
 
 [qoq](https://qoq.adamczyk.ovh/) is a quality suite for JavaScript and TypeScript projects (ESLint, Prettier, Knip, JSCPD and more behind one CLI) and a Claude Code skill that turns those checks into a guarded delivery loop. Skill linting is one of qoq's optional checks: `@ladamczyk/qoq-cli` calls the [JavaScript API](./javascript-api.md) in-process, and a failing skill fails `qoq --check`.

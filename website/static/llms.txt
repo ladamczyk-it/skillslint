@@ -1,40 +1,66 @@
 # Skillslint
 
-> Skillslint (@ladamczyk/skillslint) is a CLI and JavaScript API that lints Agent Skills, the SKILL.md folders agents such as Claude Code load as instructions. It runs textlint prose checks and gives each skill 0-100 quality scores (overall, structure, clarity, specificity, advanced) from agent-skills-cli, and fails with exit code 1 when a skill is below the floors you set. It is an optional blocking check inside qoq.
+> Skillslint (@ladamczyk/skillslint) is a CLI and Node.js ESM API that lints and scores Agent Skills (SKILL.md folders for Claude Code and other AI coding agents). It combines bundled textlint prose checks with 0-100 quality scores (overall, structure, clarity, specificity, advanced) from agent-skills-cli, failing CI with exit code 1 when a skill falls below configured floors.
 
 Full docs: https://skillslint.adamczyk.ovh/llms-full.txt (each page also as Markdown at <page URL>.md)
 
-Install and run: `npx @ladamczyk/skillslint`, or `npm install --save-dev @ladamczyk/skillslint`. Needs Node ^22.22.2, ^24.15.0 or >=26 and npm 10+. There is no config file; everything is a CLI flag or a `lint()` option.
+Install and run without installing via `npx @ladamczyk/skillslint`, or install as a dev dependency with `npm install --save-dev @ladamczyk/skillslint`. Requires Node `^22.22.2`, `^24.15.0`, or `>=26.0.0` and npm `>=10`.
 
-Layout: each direct subdirectory of `--path` (default `./skills`, resolved from the current directory) is one skill and is scored as a whole; textlint checks every `.md` file under `--path` at any depth, not only SKILL.md. For Claude Code project skills use `--path .claude/skills`.
+Basic CLI call: `skillslint [options]` (for Claude Code project skills: `npx @ladamczyk/skillslint --path .claude/skills`; for personal skills: `--path ~/.claude/skills`).
 
-CLI options: `-p, --path <dir>`; `-t, --threshold <n>` (default 70, the overall floor, used only when no per-category flag is set); `--overall`, `--structure`, `--clarity`, `--specificity`, `--advanced` (per-category floors that replace --threshold); `-f, --fix` (textlint autofix, written to disk); `-i, --ignored [names]` (skill folders to leave out of scoring; textlint still checks their files); `-h`.
+CLI options:
 
-Exit codes: 0 no textlint error and every skill meets its floors; 1 otherwise (with --fix, only errors left after fixing count). Output is text only (textlint stylish output, a score bar per skill, a verdict); there is no --json flag.
+- `-p, --path <path>`: skills directory resolved from the current working directory (default `./skills`).
+- `-t, --threshold <n>`: overall quality score floor from 0 to 100 (default `70`); used only when no per-category flag is set.
+- `--overall <n>`, `--structure <n>`, `--clarity <n>`, `--specificity <n>`, `--advanced <n>`: per-category score floors (0-100) that replace `--threshold`; only named categories are checked, and a score equal to the floor passes.
+- `-f, --fix`: attempt textlint auto-fix and write fixes to disk.
+- `-i, --ignored [names]`: skill directory names to exclude from scoring.
+- `-h, --help`: list all options.
 
-Textlint rules bundled: common-misspellings and write-good with weasel, passive, adverb and tooWordy turned off; Markdown and plain-text plugins both read each .md file.
+Config files:
 
-JavaScript API (ESM only, TypeScript types included): `lint({ path?, threshold?, overall?, structure?, clarity?, specificity?, advanced?, fix?, ignored?, stats })` resolves to `{ passed, fixed, skills: [{ name, scores: { overall, structure, clarity, specificity, advanced }, passed }], textlint }`; `stats` is a required boolean and the API never prompts. `format(result)` renders the CLI output. Also `buildThreshold`, `failsThreshold`, `runTextlint`, `hasTextlintErrors`, `DEFAULT_PATH`, `DEFAULT_THRESHOLD` and their types.
+- Skillslint has no project config file; all lint settings are CLI flags or `lint()` options.
+- Bundled `.textlintrc.json` inside `@ladamczyk/skillslint` enables `common-misspellings` and `write-good` (with `weasel`, `passive`, `adverb`, and `tooWordy` disabled), running both `@textlint/markdown` and `@textlint/text` on every `.md` file.
+- Opt-in usage-statistics consent is stored in `$XDG_CONFIG_HOME/skillslint.json` (default `~/.config/skillslint.json`) as `{ "stats": true }` or `{ "stats": false }`.
+- Inside qoq, enable skill linting with `skillslint: { path }` in `qoq.config.js` (off by default).
 
-qoq: enable with `skillslint: { path }` in qoq.config.js (off without it). A failing skill fails `qoq --check`; `qoq --fix` forwards --fix; staged runs skip it when no staged file is under path; `--skip-skillslint` skips it; `--json` writes skillslint-report.json `{ passed, fixed, skills, textlint }`. qoq currently forwards only path, so the default overall floor of 70 applies there.
+Exit codes:
 
-Usage statistics: opt-in; the answer is stored in `~/.config/skillslint.json` (or `$XDG_CONFIG_HOME/skillslint.json`). CI and piped runs are never prompted and are counted only when `stats: true` is already stored; only the tool name is sent.
+- `0`: textlint reports no errors and every scored skill meets its floors (ends with `All good!`).
+- `1`: at least one skill scores below a floor, or textlint reports an error. With `--fix`, only errors remaining after fixing trigger exit code `1` (and print `Can't perform automatic fix!`).
+
+JavaScript API (ESM-only, TypeScript declarations included, imported from `@ladamczyk/skillslint`):
+
+- `lint(options)`: runs textlint and `agent-skills-cli` scoring without printing or exiting. Accepts `path`, `threshold`, `overall`, `structure`, `clarity`, `specificity`, `advanced`, `fix`, `ignored`, and required `stats: boolean`. Resolves to `{ passed, fixed, skills: [{ name, scores: { overall, structure, clarity, specificity, advanced }, passed }], textlint }`.
+- `format(result)`: renders an `ILintResult` into the colorized CLI output string (textlint stylish output, per-skill score bars, verdict).
+- Additional exports: `buildThreshold`, `failsThreshold`, `runTextlint`, `hasTextlintErrors`, `DEFAULT_PATH`, `DEFAULT_THRESHOLD`, and TypeScript types `ILintOptions`, `ILintResult`, `IScores`, `ISkillScore`, `IThreshold`, `TTextlintLintResult`, `TTextlintFixResult`, `TTextlintResults`.
+
+Limits and gotchas:
+
+- Each direct subdirectory under `--path` is treated as one skill and scored as a whole folder (including extra Markdown files and scripts next to `SKILL.md`).
+- Textlint checks every `.md` file under `--path` at any depth, including files inside `--ignored` skill folders (`--ignored` skips scoring only).
+- Every `.md` file is read twice by textlint (once as Markdown and once as plain text).
+- Setting any per-category flag replaces `--threshold`; unlisted categories are not checked.
+- The CLI prints text only and has no `--json` flag; use `lint()` in Node or `qoq --check --json` (which writes `skillslint-report.json`) for structured results.
+- In `lint()`, `stats` is a required boolean with no default; the API never prompts or reads `~/.config/skillslint.json`.
+- Non-interactive CLI runs (`CI=true` or non-TTY stdin/stdout) never prompt; they only send a constant `{ "tool": "skillslint", "options": [] }` ping (or image GET fallback) if `{ "stats": true }` is already stored.
+- In qoq (`qoq.config.js`), only `path` and `--fix` are forwarded today (`threshold`, per-category floors, and `ignored` are not passed on, so the default overall floor of `70` applies); staged qoq runs skip skillslint when no staged file is under `path`, and `--skip-skillslint` skips it for one run.
 
 ## Docs
 
-- [Lint and score Agent Skills (SKILL.md)](https://skillslint.adamczyk.ovh/docs/): what it does, why and how to install it
-- [CLI options, thresholds and exit codes](https://skillslint.adamczyk.ovh/docs/cli): every flag and what exit code 1 means
-- [Skills directory layout](https://skillslint.adamczyk.ovh/docs/skills-directory): how skills are found and which files are checked
-- [Skill quality scores and thresholds](https://skillslint.adamczyk.ovh/docs/scoring): the five scores and how floors apply
-- [Prose rules for skill files](https://skillslint.adamczyk.ovh/docs/textlint-rules): bundled textlint rules and --fix
-- [JavaScript API](https://skillslint.adamczyk.ovh/docs/javascript-api): lint(), format() and helpers
-- [Skill quality gate for AI agents and CI](https://skillslint.adamczyk.ovh/docs/ai-agents-and-ci): contract, CI example and an AGENTS.md snippet
-- [qoq integration](https://skillslint.adamczyk.ovh/docs/qoq): enabling it in qoq --check, the JSON report and current limits
+- [Lint and score Agent Skills (SKILL.md)](https://skillslint.adamczyk.ovh/docs/): what Skillslint checks, why SKILL.md quality matters, and how to install it
+- [Skillslint CLI options, thresholds and exit codes](https://skillslint.adamczyk.ovh/docs/cli): every CLI flag, common commands, sample output, and what exit code 1 means
+- [Skillslint skills directory layout and checked files](https://skillslint.adamczyk.ovh/docs/skills-directory): how skills are found under --path (including Claude Code .claude/skills), which .md files textlint checks, and how --ignored behaves
+- [Skillslint quality scores and threshold floors](https://skillslint.adamczyk.ovh/docs/scoring): the five agent-skills-cli scores, how overall and per-category floors decide pass or fail, and how to raise low scores
+- [Skillslint textlint prose rules and --fix behavior](https://skillslint.adamczyk.ovh/docs/textlint-rules): bundled common-misspellings and write-good rules, why Markdown is read twice, and what --fix corrects
+- [Skillslint JavaScript API: lint() and format()](https://skillslint.adamczyk.ovh/docs/javascript-api): running checks from Node with lint() and format(), required stats consent, TypeScript types, and helper exports
+- [Skillslint quality gate for AI agents and CI](https://skillslint.adamczyk.ovh/docs/ai-agents-and-ci): exit-code contract, CI examples, AGENTS.md snippet, and programmatic use
+- [Skillslint qoq integration: config and JSON report](https://skillslint.adamczyk.ovh/docs/qoq): enabling Skillslint in qoq.config.js for qoq --check and qoq --fix, skillslint-report.json, and current floor limits
 
 ## Optional
 
-- [Usage statistics](https://skillslint.adamczyk.ovh/docs/usage-statistics): the opt-in prompt and exactly what is sent
-- [GitHub repository](https://github.com/ladamczyk-it/skillslint): source, issues and CHANGELOG.md
-- [npm package](https://www.npmjs.com/package/@ladamczyk/skillslint): @ladamczyk/skillslint
+- [Skillslint usage statistics, opt-in consent and privacy](https://skillslint.adamczyk.ovh/docs/usage-statistics): opt-in consent file, exact constant payload, pixel fallback, what is never sent, and CI/API behavior
+- [GitHub repository](https://github.com/ladamczyk-it/skillslint): source code, issues, and CHANGELOG.md
+- [npm package](https://www.npmjs.com/package/@ladamczyk/skillslint): @ladamczyk/skillslint package on npm
 - [Author's tools](https://adamczyk.ovh/llms.txt): hub llms.txt listing qoq and its sibling tools
 - [qoq](https://qoq.adamczyk.ovh/): the JavaScript/TypeScript quality suite that runs skillslint as an optional blocking check of qoq --check (skillslint: { path } in qoq.config.js); details on https://skillslint.adamczyk.ovh/docs/qoq

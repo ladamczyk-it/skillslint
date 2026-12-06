@@ -1,16 +1,17 @@
 ---
-title: 'Skill quality gate for AI agents and CI'
+title: 'Skillslint quality gate for AI agents and CI'
 sidebar_label: 'AI agents and CI'
 sidebar_position: 7
-description: 'Fail CI when an agent skill falls below your quality floors, check skills an agent wrote before it uses them, and get structured results from the JS API.'
+description: 'Run Skillslint as a CI quality gate for Agent Skills (SKILL.md) and Claude Code skills, with exit-code contract, AGENTS.md snippet, and Node API.'
 keywords:
   [
+    skillslint ci,
     agent skills ci,
     skill.md quality gate,
     agents.md,
-    claude code skills ci,
+    claude code skills,
     prompt quality,
-    ai coding agent,
+    ai agents,
   ]
 ---
 

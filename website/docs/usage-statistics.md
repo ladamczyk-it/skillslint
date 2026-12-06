@@ -1,9 +1,9 @@
 ---
-title: 'Usage statistics and privacy'
+title: 'Skillslint usage statistics, opt-in consent and privacy'
 sidebar_label: 'Usage statistics'
 sidebar_position: 9
-description: 'What gets counted, and only with your consent: where the answer is stored, the one value sent, what is never sent, and when CI and piped runs are counted.'
-keywords: [skillslint privacy, opt-in telemetry, usage statistics, cli telemetry]
+description: 'How Skillslint opt-in usage stats work: where consent is stored, the single constant sent, what is never sent, and how CI, piped and API runs behave.'
+keywords: [skillslint privacy, opt-in telemetry, usage statistics, cli telemetry, skillslint stats]
 ---
 
 Skillslint counts its own runs, and only with your say-so. The first interactive run asks; the answer is stored as `stats: true | false` in `~/.config/skillslint.json` (or `$XDG_CONFIG_HOME/skillslint.json`) and never asked again — edit or delete the key to change it. The [JavaScript API](./javascript-api.md) never prompts: `stats` is a required boolean on `lint()`, so the calling host states its own user's consent.

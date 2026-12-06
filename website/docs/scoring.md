@@ -1,9 +1,17 @@
 ---
-title: 'Skill quality scores and thresholds'
+title: 'Skillslint quality scores and threshold floors'
 sidebar_label: 'Scoring categories'
 sidebar_position: 4
-description: 'The five quality scores per skill (overall, structure, clarity, specificity, advanced), how they are computed and how the score floors decide pass or fail.'
-keywords: [skill quality score, agent-skills-cli, threshold, clarity score, specificity]
+description: 'How Skillslint scores Agent Skills (overall, structure, clarity, specificity, advanced) via agent-skills-cli and how score floors decide pass or fail.'
+keywords:
+  [
+    skillslint scoring,
+    agent skills score,
+    agent-skills-cli,
+    quality threshold,
+    clarity,
+    specificity,
+  ]
 ---
 
 Every skill gets five scores from 0 to 100, computed by [agent-skills-cli](https://github.com/Karanjot786/agent-skills-cli). Skillslint compares them with the floors you set and fails the run when a skill falls short.

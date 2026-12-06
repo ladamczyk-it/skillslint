@@ -1,9 +1,17 @@
 ---
-title: 'Prose rules for skill files and what --fix corrects'
+title: 'Skillslint textlint prose rules and --fix behavior'
 sidebar_label: 'Textlint rules'
 sidebar_position: 5
-description: 'The bundled textlint rules for skill Markdown: common misspellings and write-good readability checks, which noisy rules are off, and what --fix can correct.'
-keywords: [textlint, write-good, common misspellings, markdown lint, skill prose]
+description: 'Which textlint rules Skillslint bundles for SKILL.md files (common-misspellings and write-good), why Markdown is read twice, and what --fix corrects.'
+keywords:
+  [
+    skillslint textlint,
+    write-good,
+    common-misspellings,
+    skill.md prose,
+    markdown linter,
+    textlint fix,
+  ]
 ---
 
 Skillslint checks the prose of every `.md` file under `--path` with [textlint](https://textlint.org/docs/getting-started) and a bundled configuration. There is no config file to write.
