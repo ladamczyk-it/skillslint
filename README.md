@@ -9,7 +9,7 @@
 
 Lint and score [Agent Skills](https://github.com/anthropics/skills) (`SKILL.md`), such as Claude Code skills, before your agents run them: textlint prose checks plus structure, clarity and specificity scores, with thresholds that fail CI. A CLI and a JavaScript API, and an optional check inside [qoq](https://qoq.adamczyk.ovh/).
 
-Docs: [skillslint.adamczyk.ovh](https://skillslint.adamczyk.ovh/)
+Docs: [skillslint.adamczyk.ovh](https://skillslint.adamczyk.ovh/) · Author: [Łukasz Adamczyk](https://adamczyk.ovh/)
 
 ## Rationale
 
