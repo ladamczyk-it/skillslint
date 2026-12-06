@@ -8,7 +8,7 @@ keywords: [skillslint privacy, opt-in telemetry, usage statistics, cli telemetry
 
 Skillslint counts its own runs, and only with your say-so. The first interactive run asks; the answer is stored as `stats: true | false` in `~/.config/skillslint.json` (or `$XDG_CONFIG_HOME/skillslint.json`) and never asked again — edit or delete the key to change it. The [JavaScript API](./javascript-api.md) never prompts: `stats` is a required boolean on `lint()`, so the calling host states its own user's consent.
 
-![Skillslint monthly usage — runs per month](https://adamczyk.ovh/img/stats/skillslint.png)
+![Skillslint monthly usage — runs per month](https://skillslint.adamczyk.ovh/img/stats/skillslint.png)
 
 A counted run posts one constant to `https://stats.adamczyk.ovh`, the same body every time:
 

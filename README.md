@@ -57,4 +57,4 @@ Never sent: your skills, file names, paths, scores, findings, thresholds, the fl
 
 Regenerated on each release, for daily updated numbers click on chart or visit [skillslint.adamczyk.ovh/docs/usage-statistics](https://skillslint.adamczyk.ovh/docs/usage-statistics).
 
-[![Last 12 months usage statistics](https://adamczyk.ovh/img/stats/skillslint.png?date=2026-08-19)](https://adamczyk.ovh/img/stats/skillslint.png)
+[![Last 12 months usage statistics](https://skillslint.adamczyk.ovh/img/stats/skillslint.png?date=2026-12-06)](https://skillslint.adamczyk.ovh/img/stats/skillslint.png)
