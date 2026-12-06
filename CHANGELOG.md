@@ -1,3 +1,15 @@
+# [4.3.0](https://github.com/ladamczyk-it/skillslint/compare/v4.2.6...v4.3.0) (2026-12-06)
+
+
+### Bug Fixes
+
+* packages bump ([845742c](https://github.com/ladamczyk-it/skillslint/commit/845742c7c48e1f15e04d8fa20e5a593d285ec045))
+
+
+### Features
+
+* **docs:** deploy the Docs site to skillslint.adamczyk.ovh ([2a50b30](https://github.com/ladamczyk-it/skillslint/commit/2a50b301e85204d91299ab3b1d171c5af0fa8629))
+
 ## [4.2.6](https://github.com/ladamczyk-it/skillslint/compare/v4.2.5...v4.2.6) (2026-11-19)
 
 

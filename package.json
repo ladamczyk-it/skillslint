@@ -1,6 +1,6 @@
 {
   "name": "@ladamczyk/skillslint",
-  "version": "4.2.6",
+  "version": "4.3.0",
   "description": "Lint and score Agent Skills (SKILL.md) before your agents run them: prose checks plus structure, clarity and specificity scores, with thresholds that fail CI.",
   "keywords": [
     "cli",
