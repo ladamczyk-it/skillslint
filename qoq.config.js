@@ -1,7 +1,7 @@
 import { websiteEslint } from './qoq.website.js';
 export default {
   stats: true,
-  prettier: {
+  format: {
     sources: ['.'],
   },
   knip: {
@@ -16,7 +16,8 @@ export default {
     ignore: [
       '**/rolldown.config.js',
       '**/vitest.config.js',
-      'eslint.config.js',
+      'oxfmt.config.ts',
+      'oxlint.config.ts',
       'qoq.config.js',
       'qoq.website.js',
     ],
@@ -30,11 +31,21 @@ export default {
       '@commitlint/cli',
     ],
   },
-  eslint: [
-    {
-      template: 'qoq-eslint-v9-ts',
-      files: ['src/**/*.ts'],
-    },
-    ...websiteEslint,
-  ],
+  lint: {
+    engine: 'oxlint',
+    configs: [
+      {
+        template: 'qoq-oxlint-js',
+        files: ['src/**/*.ts', 'website/src/**/*.{ts,tsx}', 'website/docusaurus.config.ts'],
+      },
+      {
+        template: 'qoq-oxlint-ts',
+        files: ['src/**/*.ts', 'website/src/**/*.{ts,tsx}', 'website/docusaurus.config.ts'],
+      },
+      ...websiteEslint,
+    ],
+  },
+  justifyDisable: {
+    severity: 'error',
+  },
 };
