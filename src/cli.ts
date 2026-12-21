@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 import { EExitCode } from '@ladamczyk/qoq-utils';
-import cac from 'cac';
+import { cac } from 'cac';
 
 import { format } from './format.ts';
 import { resolveConsent } from './helpers/stats.ts';
