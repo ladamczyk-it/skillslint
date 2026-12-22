@@ -47,8 +47,7 @@
   "files": [
     "bin",
     "lib",
-    ".textlintrc.json",
-    "AGENTS.md"
+    ".textlintrc.json"
   ],
   "scripts": {
     "build": "rimraf ./bin ./lib && rolldown -c && tsc --emitDeclarationOnly && chmod +x ./bin/cli.js",
