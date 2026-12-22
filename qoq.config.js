@@ -35,12 +35,8 @@ export default {
     engine: 'oxlint',
     configs: [
       {
-        template: 'qoq-oxlint-js',
-        files: ['src/**/*.ts', 'website/src/**/*.{ts,tsx}', 'website/docusaurus.config.ts'],
-      },
-      {
         template: 'qoq-oxlint-ts',
-        files: ['src/**/*.ts', 'website/src/**/*.{ts,tsx}', 'website/docusaurus.config.ts'],
+        files: ['src/**/*.ts'],
       },
       ...websiteEslint,
     ],
