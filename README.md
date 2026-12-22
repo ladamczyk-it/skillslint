@@ -40,6 +40,73 @@ to list available options
 npx @ladamczyk/skillslint -h
 ```
 
+| Option                  | Default    | Description                                                                      |
+| ----------------------- | ---------- | -------------------------------------------------------------------------------- |
+| `-p, --path <path>`     | `./skills` | Directory containing skill subdirectories                                        |
+| `-t, --threshold <n>`   | `70`       | Overall quality threshold (0–100); used when no specific threshold flags are set |
+| `--overall <n>`         | —          | Required overall score                                                           |
+| `--structure <n>`       | —          | Required structure score                                                         |
+| `--clarity <n>`         | —          | Required clarity score                                                           |
+| `--specificity <n>`     | —          | Required specificity score                                                       |
+| `--advanced <n>`        | —          | Required advanced score                                                          |
+| `-f, --fix`             | —          | Attempt auto-fix via textlint                                                    |
+| `-i, --ignored [names]` | —          | Skill directory names to skip                                                    |
+
+Exits with code `1` if any skill fails to meet its threshold or if textlint reports an error that remains after the run (with `--fix`, after fixing).
+
+### Skills directory structure
+
+Each subdirectory under `--path` is treated as one skill:
+
+```
+skills/
+  my-skill/
+    SKILL.md     # the skill document
+    *.md         # every .md file under --path is checked by textlint
+```
+
+The whole skill folder is passed to the `agent-skills-cli` scorer.
+
+### Scoring categories
+
+| Category    | Weight | What it measures                           |
+| ----------- | ------ | ------------------------------------------ |
+| Overall     | 100%   | Weighted average of all categories         |
+| Structure   | 30%    | Document organization and completeness     |
+| Clarity     | 30%    | Writing clarity and readability            |
+| Specificity | 30%    | Concrete examples and precise instructions |
+| Advanced    | 10%    | Use of advanced skill features             |
+
+### Textlint rules (bundled `.textlintrc.json`)
+
+- `common-misspellings` — catches common spelling errors
+- `write-good` — prose readability checks, with `weasel`, `passive`, `adverb` and `tooWordy` disabled
+
+## JavaScript API
+
+ESM, typed. `lint()` runs the same two checks and returns structured results without printing or exiting:
+
+```js
+import { format, lint } from '@ladamczyk/skillslint';
+
+// `stats` is required — see "Anonymous usage stats" below.
+const result = await lint({
+  path: './skills',
+  threshold: 70,
+  ignored: ['wip-skill'],
+  stats: false,
+});
+
+result.passed; // boolean — every skill met its threshold and textlint found no errors
+result.fixed; // boolean — whether `fix` was requested (fixes are written to disk)
+result.skills; // Array<{ name, scores: { overall, structure, clarity, specificity, advanced }, passed }>
+result.textlint; // raw textlint results for the linted markdown files
+
+process.stdout.write(await format(result));
+```
+
+`lint(options)` accepts the same options as the CLI flags (`path`, `fix`, `ignored`, `threshold`, `overall`, `structure`, `clarity`, `specificity`, `advanced`), all optional, plus the required `stats: boolean`. Additional named exports: `format`, `DEFAULT_PATH`, `DEFAULT_THRESHOLD`, `buildThreshold`, `failsThreshold`, `runTextlint`, `hasTextlintErrors`, and TypeScript types (`ILintOptions`, `ILintResult`, `IScores`, `ISkillScore`, `IThreshold`, `TTextlintFixResult`, `TTextlintLintResult`, `TTextlintResults`).
+
 ## AI agents and CI
 
 Skills are prompts agents run unattended, so check them in CI and after an agent writes or edits one. Exit code `1` means a textlint error left after the run or a skill below its floor. `--threshold` (default `70`) is the overall floor; `--overall`, `--structure`, `--clarity`, `--specificity` and `--advanced` replace it with per-category floors. The CLI prints text only; for structured results call `lint()`, which returns `{ passed, fixed, skills, textlint }`. An `AGENTS.md` snippet is in [AI agents and CI](https://skillslint.adamczyk.ovh/docs/ai-agents-and-ci).
