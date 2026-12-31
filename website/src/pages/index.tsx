@@ -5,10 +5,10 @@ import { HomePage } from '@internal/docusaurus-theme/HomePage';
 
 import { SkillAnimation } from '../components/SkillAnimation';
 
-const TITLE = 'Skillslint: lint and score Agent Skills (SKILL.md)';
+const TITLE = 'Skillslint: Agent Skill Linter for SKILL.md & CI';
 
 const DESCRIPTION =
-  'Lint Agent Skills such as Claude Code skills before your agents run them: textlint prose checks and quality scores per SKILL.md, with floors that fail CI.';
+  'Lint Agent Skills (SKILL.md) for Claude Code and other AI agents: textlint prose checks, 0–100 quality scores, and CI floors that fail on weak skills.';
 
 const FEATURES = [
   {
@@ -29,11 +29,12 @@ const FEATURES = [
 ];
 
 const OPENER =
-  'Skills are prompts your agents run unattended, so a vague or misspelled one fails silently. Lint every SKILL.md for prose and score its structure, clarity and specificity, locally and in CI.';
+  'Agent Skills are prompts your agents run unattended, so a vague or misspelled SKILL.md fails silently. Lint prose with textlint and score structure, clarity and specificity, locally and in CI.';
 
 const Home = (): ReactNode => (
   <HomePage
     features={FEATURES}
+    heading="Skillslint: lint and score Agent Skills"
     install="npm install --save-dev @ladamczyk/skillslint"
     opener={OPENER}
   >
